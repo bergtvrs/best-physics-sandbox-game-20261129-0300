@@ -1,0 +1,190 @@
+/* TUMBLEYARD — styles.css
+   Warm workshop look: dark translucent panels over a bright sky canvas,
+   chunky readable buttons, star-lit challenge panel. */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  background: #1c2733;
+  font-family: "Trebuchet MS", Verdana, sans-serif;
+  overflow: hidden;
+}
+
+#stage {
+  position: relative;
+  width: 1280px;
+  height: 800px;
+  margin: 0 auto;
+  overflow: hidden;
+  background: #bfe6fb;
+}
+
+#game-canvas {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1280px;
+  height: 800px;
+  display: block;
+  cursor: crosshair;
+}
+
+#topbar {
+  position: absolute;
+  left: 0;
+  top: 0;
+  right: 0;
+  height: 58px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 0 14px;
+  background: linear-gradient(180deg, rgba(20,28,38,0.92), rgba(20,28,38,0.72));
+  border-bottom: 2px solid rgba(255,217,77,0.55);
+  color: #f4f1e8;
+  z-index: 5;
+}
+
+.brand { display: flex; flex-direction: column; line-height: 1.05; min-width: 190px; }
+.brand-title {
+  font-size: 26px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  color: #ffd94d;
+  text-shadow: 0 2px 0 rgba(0,0,0,0.45);
+}
+.brand-sub { font-size: 11px; letter-spacing: 1px; color: #cfe3f2; }
+
+.quickbar { display: flex; gap: 8px; }
+.quick-btn, .top-btn {
+  border: 2px solid rgba(255,255,255,0.35);
+  background: #2b3a4a;
+  color: #f4f1e8;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  padding: 7px 12px;
+  border-radius: 9px;
+  cursor: pointer;
+}
+.quick-btn:hover, .top-btn:hover { background: #3d5268; border-color: #ffd94d; }
+.quick-btn { background: #7a5c1e; }
+
+.top-controls { margin-left: auto; display: flex; align-items: center; gap: 10px; }
+.gravity-label { display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; }
+.gravity-label input { width: 110px; accent-color: #ffd94d; }
+
+.toolbar {
+  position: absolute;
+  left: 10px;
+  top: 68px;
+  width: 128px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 10px 8px;
+  background: rgba(20,28,38,0.82);
+  border: 2px solid rgba(255,255,255,0.25);
+  border-radius: 12px;
+  z-index: 5;
+}
+.tool-btn {
+  border: 2px solid rgba(255,255,255,0.3);
+  background: #2b3a4a;
+  color: #f4f1e8;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  padding: 9px 6px;
+  border-radius: 9px;
+  cursor: pointer;
+  text-align: left;
+  padding-left: 12px;
+}
+.tool-btn:hover { border-color: #ffd94d; }
+.tool-btn.active {
+  background: #ffd94d;
+  color: #222;
+  border-color: #fff;
+}
+
+.challenge-panel {
+  position: absolute;
+  right: 10px;
+  top: 68px;
+  width: 308px;
+  padding: 10px 12px;
+  background: rgba(20,28,38,0.82);
+  border: 2px solid rgba(255,255,255,0.25);
+  border-radius: 12px;
+  color: #f4f1e8;
+  z-index: 5;
+}
+.panel-title {
+  font-size: 15px;
+  font-weight: 900;
+  letter-spacing: 1px;
+  color: #ffd94d;
+  text-align: center;
+  margin-bottom: 8px;
+}
+.challenge-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  text-align: left;
+  background: #2b3a4a;
+  border: 2px solid rgba(255,255,255,0.25);
+  color: #f4f1e8;
+  font-family: inherit;
+  border-radius: 9px;
+  padding: 7px 9px;
+  margin-bottom: 7px;
+  cursor: pointer;
+}
+.challenge-row:hover { border-color: #ffd94d; }
+.challenge-row.done { border-color: #37b24d; background: #274b31; }
+.ch-icon { font-size: 20px; }
+.ch-text { display: flex; flex-direction: column; line-height: 1.15; flex: 1; }
+.ch-text b { font-size: 14px; }
+.ch-text i { font-size: 11px; font-style: normal; color: #cfe3f2; }
+.ch-stars { font-size: 17px; color: #ffd94d; letter-spacing: 1px; white-space: nowrap; }
+.panel-note { font-size: 11px; color: #cfe3f2; text-align: center; }
+
+.hud {
+  position: absolute;
+  left: 150px;
+  bottom: 10px;
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  background: rgba(20,28,38,0.82);
+  border: 2px solid rgba(255,255,255,0.25);
+  border-radius: 10px;
+  color: #f4f1e8;
+  font-size: 14px;
+  font-weight: 700;
+  padding: 8px 14px;
+  z-index: 5;
+}
+.hud-keys { font-size: 11px; font-weight: 400; color: #cfe3f2; }
+
+.toast {
+  position: absolute;
+  left: 50%;
+  bottom: 56px;
+  transform: translateX(-50%);
+  background: rgba(20,28,38,0.9);
+  color: #ffd94d;
+  font-weight: 700;
+  font-size: 15px;
+  padding: 9px 18px;
+  border-radius: 20px;
+  border: 2px solid rgba(255,217,77,0.6);
+  opacity: 0;
+  transition: opacity 0.25s;
+  pointer-events: none;
+  z-index: 6;
+  white-space: nowrap;
+}
+.toast.show { opacity: 1; }

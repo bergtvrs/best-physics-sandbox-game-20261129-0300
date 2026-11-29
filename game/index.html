@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TUMBLEYARD — Build it. Break it. Launch it.</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="game-canvas" width="1280" height="800"></canvas>
+
+  <header id="topbar">
+    <div class="brand">
+      <span class="brand-title">TUMBLEYARD</span>
+      <span class="brand-sub">Build it. Break it. Launch it.</span>
+    </div>
+    <div id="quickbar" class="quickbar"></div>
+    <div class="top-controls">
+      <label class="gravity-label">Gravity
+        <input id="gravity" type="range" min="0" max="1800" step="50" value="900">
+        <span id="gravity-val">900</span>
+      </label>
+      <button id="launch-btn" class="top-btn" title="Fire the catapult (L)">🚀 Launch</button>
+      <button id="pause-btn" class="top-btn" title="Pause / resume (Space)">⏸ Pause</button>
+      <button id="clear-btn" class="top-btn" title="Clear all parts (C)">🧹 Clear</button>
+      <button id="mute-btn" class="top-btn" title="Mute sounds">🔊 Sound</button>
+    </div>
+  </header>
+
+  <aside id="toolbar" class="toolbar" aria-label="Build toolbar"></aside>
+
+  <aside id="challenge-panel" class="challenge-panel" aria-label="Challenges"></aside>
+
+  <div id="hud" class="hud">
+    <span id="hud-parts">Parts: 0</span>
+    <span id="hud-fps">FPS: 60</span>
+    <span id="hud-score">★ 0/9 • Challenges 0/3</span>
+    <span class="hud-keys">Keys: H B N P W I R X E • Space pause • C clear • L launch</span>
+  </div>
+
+  <div id="toast" class="toast"></div>
+</div>
+
+<script src="src/config.js"></script>
+<script src="src/physics.js"></script>
+<script src="src/audio.js"></script>
+<script src="src/render.js"></script>
+<script src="src/tools.js"></script>
+<script src="src/scenes.js"></script>
+<script src="src/ui.js"></script>
+<script src="src/main.js"></script>
+</body>
+</html>
